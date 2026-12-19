@@ -30,7 +30,7 @@ void setup()
     Serial.begin(9600);
     modbusSensorPower.begin();
 
-    Serial2.begin(9600, SERIAL_8N1, 16, 17);
+    Serial2.begin(9600, SERIAL_8N1, 17, 16);
 
     settings.begin();
     SettingsSnapshot settingsSnapshot = settings.get();
