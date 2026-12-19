@@ -289,7 +289,7 @@ Authorization: Bearer <apiAccessToken>
         "wateringPressureSensorReadIntervalSeconds": 5,
         "idleSoilSensorReadIntervalSeconds": 3600,
         "wateringSoilSensorReadIntervalSeconds": 60,
-        "modbusWarmupMs": 0,
+        "modbusWarmupMs": 2000,
         "maximumManualValveOpenTimeSeconds": 3600,
         "startWateringBelowHumidityPercent": 20,
         "stopWateringAboveHumidityPercent": 80,
@@ -462,7 +462,7 @@ Content-Type: application/json
   `34`–`36`, `39`;
 - `modbusWarmupMs` задає спільний час прогріву Modbus-датчиків у діапазоні
   `0..60000` мс. Поле необов'язкове в `PUT /api/settings`; якщо його немає,
-  зберігається значення `0`;
+  зберігається значення `0`. Поки налаштування ще не збережені, діє `2000`;
 - `litersPerTick` має бути додатним скінченним числом.
 
 `remoteLogSettings.url` - базовий server URL, на який контролер відправляє

@@ -3,13 +3,24 @@
 #include <Arduino.h>
 #include <cmath>
 #include <ctime>
+#include <Preferences.h>
 #include "Logging/Logger.hpp"
+
+namespace
+{
+constexpr char STORAGE_NAMESPACE[] = "autoWatering";
+constexpr char LAST_WATERED_VALVE_PIN_KEY[] = "lastValvePin";
+}
 
 AutomaticWatering::AutomaticWatering(WaterHub &waterHub, const SettingsSnapshot &settings, const Clock &clock)
     : waterHub_(waterHub), settings_(settings), clock_(clock)
 {
-    valveHasLastClosedTime_.resize(waterHub_.getValves().size(), false);
-    valveLastClosedTimeMs_.resize(waterHub_.getValves().size(), 0);
+    // Treat every zone as just closed at startup, so automatic watering waits
+    // zoneWateringRetryDelaySeconds after a restart. The real last-closed time
+    // is not kept across restarts, and a valve that resets the controller
+    // (for example by a power dip) must not cause a fast open/reset loop.
+    valveLastClosedTimeMs_.resize(waterHub_.getValves().size(), millis());
+    restoreNextValveIndex();
 }
 
 void AutomaticWatering::loop()
@@ -69,6 +80,9 @@ void AutomaticWatering::openNextDryValve(uint32_t currentTimeMs)
             continue;
         }
 
+        // Save before opening: a valve that resets the controller (power dip)
+        // must not keep the queue stuck on itself after the restart.
+        saveLastWateredValvePin(valve->getPin());
         waterHub_.openValve(*valve);
         activeValve_ = valve;
         activeValveIndex_ = valveIndex;
@@ -92,7 +106,6 @@ void AutomaticWatering::closeActiveValve(uint32_t currentTimeMs, const char *rea
     if (activeValveIndex_ < valveLastClosedTimeMs_.size())
     {
         valveLastClosedTimeMs_[activeValveIndex_] = currentTimeMs;
-        valveHasLastClosedTime_[activeValveIndex_] = true;
     }
 
     nextValveIndex_ = activeValveIndex_ + 1;
@@ -140,7 +153,7 @@ bool AutomaticWatering::canStartWateringNow() const
 
 bool AutomaticWatering::hasDelayElapsed(size_t valveIndex, uint32_t currentTimeMs) const
 {
-    if (valveIndex >= valveHasLastClosedTime_.size() || !valveHasLastClosedTime_[valveIndex])
+    if (valveIndex >= valveLastClosedTimeMs_.size())
     {
         return true;
     }
@@ -173,4 +186,54 @@ bool AutomaticWatering::mustStopWatering(const Valve *valve) const
     const float humidity = sensor->getLastReadHumidity();
     return !std::isnan(humidity) &&
            humidity > settings_.globalSettings.stopWateringAboveHumidityPercent;
+}
+
+void AutomaticWatering::restoreNextValveIndex()
+{
+    Preferences preferences;
+    if (!preferences.begin(STORAGE_NAMESPACE, false))
+    {
+        Logger::e("AutomaticWatering", "Failed to open storage to restore last watered valve");
+        return;
+    }
+
+    const bool hasLastWateredValvePin = preferences.isKey(LAST_WATERED_VALVE_PIN_KEY);
+    const uint8_t lastWateredValvePin = preferences.getUChar(LAST_WATERED_VALVE_PIN_KEY, 0);
+    preferences.end();
+
+    if (!hasLastWateredValvePin)
+    {
+        return;
+    }
+
+    const auto &valves = waterHub_.getValves();
+    for (size_t i = 0; i < valves.size(); ++i)
+    {
+        if (valves[i]->getPin() == lastWateredValvePin)
+        {
+            nextValveIndex_ = (i + 1) % valves.size();
+            return;
+        }
+    }
+}
+
+void AutomaticWatering::saveLastWateredValvePin(uint8_t pin)
+{
+    Preferences preferences;
+    if (!preferences.begin(STORAGE_NAMESPACE, false))
+    {
+        Logger::e("AutomaticWatering", "Failed to open storage to save last watered valve");
+        return;
+    }
+
+    if (!preferences.isKey(LAST_WATERED_VALVE_PIN_KEY) ||
+        preferences.getUChar(LAST_WATERED_VALVE_PIN_KEY, 0) != pin)
+    {
+        if (preferences.putUChar(LAST_WATERED_VALVE_PIN_KEY, pin) == 0)
+        {
+            Logger::e("AutomaticWatering", "Failed to save last watered valve pin %u", pin);
+        }
+    }
+
+    preferences.end();
 }

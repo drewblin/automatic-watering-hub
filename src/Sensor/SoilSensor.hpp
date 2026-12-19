@@ -29,7 +29,9 @@ private:
     ModbusSensorPower &power_;
     SoilSensorSetting setting_;
     uint32_t readIntervalSeconds_;
-    uint32_t lastReadTimeMs_ = 0;
+    // 2^31 ms in the past, so the first read is due right after startup.
+    // Read intervals are limited to INT32_MAX ms, so this is always enough.
+    uint32_t lastReadTimeMs_ = 0x80000000;
     float lastReadHumidity_ = NAN;
     float lastReadTemperature_ = NAN;
 };

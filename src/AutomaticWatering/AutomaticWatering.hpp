@@ -22,7 +22,6 @@ private:
     size_t activeValveIndex_ = 0;
     size_t nextValveIndex_ = 0;
     uint32_t activeValveOpenedTimeMs_ = 0;
-    std::vector<bool> valveHasLastClosedTime_;
     std::vector<uint32_t> valveLastClosedTimeMs_;
 
     void closeActiveValveIfNeeded(uint32_t currentTimeMs);
@@ -32,4 +31,6 @@ private:
     bool hasDelayElapsed(size_t valveIndex, uint32_t currentTimeMs) const;
     bool needsWatering(const Valve *valve) const;
     bool mustStopWatering(const Valve *valve) const;
+    void restoreNextValveIndex();
+    void saveLastWateredValvePin(uint8_t pin);
 };

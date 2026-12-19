@@ -71,7 +71,7 @@ void Settings::begin()
     snapshot_.globalSettings.wateringPressureSensorReadIntervalSeconds = readUInt(preferences, storageAvailable, WATERING_PRESSURE_SENSOR_READ_INTERVAL_KEY, 5);
     snapshot_.globalSettings.idleSoilSensorReadIntervalSeconds = readUInt(preferences, storageAvailable, IDLE_SOIL_SENSOR_READ_INTERVAL_KEY, 60 * 60);
     snapshot_.globalSettings.wateringSoilSensorReadIntervalSeconds = readUInt(preferences, storageAvailable, WATERING_SOIL_SENSOR_READ_INTERVAL_KEY, 1 * 60);
-    snapshot_.globalSettings.modbusWarmupMs = readUInt(preferences, storageAvailable, MODBUS_WARMUP_KEY, 0);
+    snapshot_.globalSettings.modbusWarmupMs = readUInt(preferences, storageAvailable, MODBUS_WARMUP_KEY, 2000);
     snapshot_.globalSettings.maximumManualValveOpenTimeSeconds = readUInt(preferences, storageAvailable, MAXIMUM_MANUAL_VALVE_OPEN_TIME_KEY, 3600);
     snapshot_.globalSettings.startWateringBelowHumidityPercent = readUChar(preferences, storageAvailable, START_WATERING_BELOW_HUMIDITY_KEY, 20);
     snapshot_.globalSettings.stopWateringAboveHumidityPercent = readUChar(preferences, storageAvailable, STOP_WATERING_ABOVE_HUMIDITY_KEY, 80);
