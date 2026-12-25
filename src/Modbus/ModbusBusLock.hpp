@@ -3,8 +3,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 
-class ModbusBusLock
-{
+class ModbusBusLock {
 public:
     ModbusBusLock();
     ~ModbusBusLock();

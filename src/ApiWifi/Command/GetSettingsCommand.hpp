@@ -4,8 +4,7 @@
 #include "Clock/Clock.hpp"
 #include "Setting/SettingsSnapshot.hpp"
 
-class GetSettingsCommand
-{
+class GetSettingsCommand {
 public:
     GetSettingsCommand(const SettingsSnapshot &settings, Clock &clock);
     ApiCommandResult execute();

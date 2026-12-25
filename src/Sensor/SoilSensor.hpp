@@ -6,15 +6,10 @@
 #include "Modbus/ModbusSensorPower.hpp"
 #include "Setting/SoilSensorSetting.hpp"
 
-class SoilSensor
-{
+class SoilSensor {
 public:
-    SoilSensor(
-        ModbusMaster &modbusNode,
-        HardwareSerial &serialPort,
-        ModbusSensorPower &power,
-        const SoilSensorSetting &setting,
-        uint32_t readIntervalSeconds);
+    SoilSensor(ModbusMaster &modbusNode, HardwareSerial &serialPort, ModbusSensorPower &power,
+               const SoilSensorSetting &setting, uint32_t readIntervalSeconds);
     bool isReadDue(uint32_t currentTimeMs) const;
     void readDataIfDue(uint32_t currentTimeMs);
     void readData();

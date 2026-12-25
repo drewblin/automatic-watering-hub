@@ -8,21 +8,15 @@
 #include "Modbus/ModbusSensorPower.hpp"
 #include "Setting/Settings.hpp"
 
-class ApiServerWifiBuilder
-{
+class ApiServerWifiBuilder {
 public:
-    ApiServerWifiBuilder(
-        ModbusMaster &modbusNode,
-        HardwareSerial &modbusSerialPort,
-        ModbusSensorPower &modbusSensorPower,
-        const SettingsSnapshot &settingsSnapshot,
-        Settings &settings,
-        Clock &clock);
+    ApiServerWifiBuilder(ModbusMaster &modbusNode, HardwareSerial &modbusSerialPort,
+                         ModbusSensorPower &modbusSensorPower,
+                         const SettingsSnapshot &settingsSnapshot, Settings &settings,
+                         Clock &clock);
 
     std::unique_ptr<ApiServerWifi> build();
-    void enableWaterHubRoutes(
-        ApiServerWifi &apiServerWifi,
-        WaterHub &waterHub);
+    void enableWaterHubRoutes(ApiServerWifi &apiServerWifi, WaterHub &waterHub);
 
 private:
     ModbusMaster &modbusNode_;

@@ -3,8 +3,7 @@
 #include "ModbusBusLock.hpp"
 #include "ModbusSensorPower.hpp"
 
-class ModbusTransaction
-{
+class ModbusTransaction {
 public:
     explicit ModbusTransaction(ModbusSensorPower &power);
     ~ModbusTransaction();

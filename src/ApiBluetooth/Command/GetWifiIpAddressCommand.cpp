@@ -3,12 +3,10 @@
 #include "WiFi.h"
 
 GetWifiIpAddressCommand::GetWifiIpAddressCommand(const SettingsSnapshot &settings)
-    : hostname_(settings.deviceHostname)
-{
+    : hostname_(settings.deviceHostname) {
 }
 
-ApiCommandResult GetWifiIpAddressCommand::execute()
-{
+ApiCommandResult GetWifiIpAddressCommand::execute() {
     ApiCommandResult result(200, true);
     result.data["ipAddress"] = WiFi.localIP().toString();
     result.data["hostname"] = hostname_;

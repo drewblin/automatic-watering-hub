@@ -12,22 +12,16 @@
 #include "Command/WriteModbusRegisterCommand.hpp"
 #include "esp_http_server.h"
 
-class ApiServerWifi
-{
+class ApiServerWifi {
 public:
-    ApiServerWifi(
-        WriteModbusRegisterCommand writeModbusRegisterCommand,
-        ReadModbusRegisterCommand readModbusRegisterCommand,
-        GetSettingsCommand getSettingsCommand,
-        SaveSettingsCommand saveSettingsCommand,
-        const std::string &apiAccessToken,
-        uint16_t port = 443);
+    ApiServerWifi(WriteModbusRegisterCommand writeModbusRegisterCommand,
+                  ReadModbusRegisterCommand readModbusRegisterCommand,
+                  GetSettingsCommand getSettingsCommand, SaveSettingsCommand saveSettingsCommand,
+                  const std::string &apiAccessToken, uint16_t port = 443);
 
-    void registerWaterHubRoutes(
-        std::unique_ptr<OpenValveForTimeCommand> openValveForTimeCommand,
-        std::unique_ptr<CloseAllValvesCommand> closeAllValvesCommand,
-        std::unique_ptr<GetSensorMetricsCommand> getSensorMetricsCommand
-    );
+    void registerWaterHubRoutes(std::unique_ptr<OpenValveForTimeCommand> openValveForTimeCommand,
+                                std::unique_ptr<CloseAllValvesCommand> closeAllValvesCommand,
+                                std::unique_ptr<GetSensorMetricsCommand> getSensorMetricsCommand);
 
     void begin();
 
@@ -36,20 +30,16 @@ private:
     static constexpr char AUTHORIZATION_HEADER[] = "Authorization";
     static constexpr char BEARER_PREFIX[] = "Bearer ";
 
-    template <typename Command>
-    ApiCommandResult execute(Command &command, httpd_req_t &request)
-    {
+    template <typename Command> ApiCommandResult execute(Command &command, httpd_req_t &request) {
         String payload;
         ApiCommandResult readResult = readRequestBody(request, payload);
-        if (!readResult.success)
-        {
+        if (!readResult.success) {
             return readResult;
         }
 
         JsonDocument json;
         DeserializationError parseError = deserializeJson(json, payload);
-        if (parseError)
-        {
+        if (parseError) {
             ApiCommandResult result(400, false);
             result.error = String("Invalid JSON: ") + parseError.c_str();
             return result;
@@ -59,11 +49,9 @@ private:
     }
 
     template <typename Handler>
-    esp_err_t authorizeAndHandle(httpd_req_t &request, Handler handler)
-    {
+    esp_err_t authorizeAndHandle(httpd_req_t &request, Handler handler) {
         logRequest(request);
-        if (!authorize(request))
-        {
+        if (!authorize(request)) {
             return sendCommandResult(request, ApiCommandResult(401, false));
         }
         return handler();

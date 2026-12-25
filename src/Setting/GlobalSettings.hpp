@@ -3,8 +3,7 @@
 #include <stdint.h>
 #include "WateringStartMode.hpp"
 
-struct GlobalSettings
-{
+struct GlobalSettings {
     uint32_t idleWaterCounterReadIntervalSeconds;
     uint32_t wateringWaterCounterReadIntervalSeconds;
     uint32_t idlePressureSensorReadIntervalSeconds;

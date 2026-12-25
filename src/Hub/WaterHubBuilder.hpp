@@ -1,13 +1,10 @@
 #include "WaterHub.hpp"
 #include "Setting/SettingsSnapshot.hpp"
 
-class WaterHubBuilder
-{
+class WaterHubBuilder {
 public:
-    WaterHubBuilder(
-        ModbusMaster &modbusNode,
-        HardwareSerial &modbusSerialPort,
-        ModbusSensorPower &modbusSensorPower);
+    WaterHubBuilder(ModbusMaster &modbusNode, HardwareSerial &modbusSerialPort,
+                    ModbusSensorPower &modbusSensorPower);
     WaterHub build(const SettingsSnapshot &settings);
 
 private:

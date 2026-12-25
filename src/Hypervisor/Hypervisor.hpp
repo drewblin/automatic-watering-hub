@@ -3,8 +3,7 @@
 #include "Setting/SettingsSnapshot.hpp"
 #include "Hub/WaterHub.hpp"
 
-class Hypervisor
-{
+class Hypervisor {
 public:
     explicit Hypervisor(const SettingsSnapshot &settings, WaterHub &waterHub);
 

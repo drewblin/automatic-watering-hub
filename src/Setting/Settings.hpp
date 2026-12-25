@@ -11,8 +11,7 @@
 #include "WifiSettings.hpp"
 #include "SettingsSnapshot.hpp"
 
-class Settings
-{
+class Settings {
 public:
     Settings();
     void begin();
@@ -23,34 +22,16 @@ public:
 private:
     static std::string generateDeviceHostname();
     static std::string generateApiAccessToken();
-    static uint32_t readUInt(
-        Preferences &preferences,
-        bool storageAvailable,
-        const char *key,
-        uint32_t defaultValue);
-    static uint8_t readUChar(
-        Preferences &preferences,
-        bool storageAvailable,
-        const char *key,
-        uint8_t defaultValue);
-    static uint8_t readCount(
-        Preferences &preferences,
-        bool storageAvailable,
-        const char *key);
-    static float readFloat(
-        Preferences &preferences,
-        bool storageAvailable,
-        const char *key,
-        float defaultValue);
-    static String readString(
-        Preferences &preferences,
-        bool storageAvailable,
-        const char *key,
-        const String &defaultValue);
-    static bool putString(
-        Preferences &preferences,
-        const char *key,
-        const char *value);
+    static uint32_t readUInt(Preferences &preferences, bool storageAvailable, const char *key,
+                             uint32_t defaultValue);
+    static uint8_t readUChar(Preferences &preferences, bool storageAvailable, const char *key,
+                             uint8_t defaultValue);
+    static uint8_t readCount(Preferences &preferences, bool storageAvailable, const char *key);
+    static float readFloat(Preferences &preferences, bool storageAvailable, const char *key,
+                           float defaultValue);
+    static String readString(Preferences &preferences, bool storageAvailable, const char *key,
+                             const String &defaultValue);
+    static bool putString(Preferences &preferences, const char *key, const char *value);
 
     SettingsSnapshot snapshot_;
 };

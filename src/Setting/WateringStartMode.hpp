@@ -4,79 +4,64 @@
 #include <optional>
 #include "TimeOfDay.hpp"
 
-class WateringStartMode
-{
+class WateringStartMode {
 public:
     static constexpr const char *IMMEDIATELY = "immediately";
     static constexpr const char *WITHIN_WATERING_WINDOW = "withinWateringWindow";
 
-    enum class Value
-    {
+    enum class Value {
         Immediately,
         WithinWateringWindow
     };
 
     constexpr WateringStartMode()
-        : value_(Value::Immediately),
-          wateringWindowStartTime_(std::nullopt),
-          wateringWindowEndTime_(std::nullopt)
-    {
+        : value_(Value::Immediately), wateringWindowStartTime_(std::nullopt),
+          wateringWindowEndTime_(std::nullopt) {
     }
 
-    static constexpr WateringStartMode immediately()
-    {
+    static constexpr WateringStartMode immediately() {
         return WateringStartMode(Value::Immediately, std::nullopt, std::nullopt);
     }
 
-    static constexpr WateringStartMode withinWateringWindow(TimeOfDay startTime, TimeOfDay endTime)
-    {
+    static constexpr WateringStartMode withinWateringWindow(TimeOfDay startTime,
+                                                            TimeOfDay endTime) {
         return WateringStartMode(Value::WithinWateringWindow, startTime, endTime);
     }
 
-    static std::optional<WateringStartMode> tryFrom(const char *value, TimeOfDay startTime, TimeOfDay endTime)
-    {
-        if (value != nullptr && strcmp(value, IMMEDIATELY) == 0)
-        {
+    static std::optional<WateringStartMode> tryFrom(const char *value, TimeOfDay startTime,
+                                                    TimeOfDay endTime) {
+        if (value != nullptr && strcmp(value, IMMEDIATELY) == 0) {
             return immediately();
         }
 
-        if (value != nullptr && strcmp(value, WITHIN_WATERING_WINDOW) == 0)
-        {
+        if (value != nullptr && strcmp(value, WITHIN_WATERING_WINDOW) == 0) {
             return withinWateringWindow(startTime, endTime);
         }
 
         return std::nullopt;
     }
 
-    constexpr Value getValue() const
-    {
+    constexpr Value getValue() const {
         return value_;
     }
 
-    constexpr std::optional<TimeOfDay> getWateringWindowStartTime() const
-    {
+    constexpr std::optional<TimeOfDay> getWateringWindowStartTime() const {
         return wateringWindowStartTime_;
     }
 
-    constexpr std::optional<TimeOfDay> getWateringWindowEndTime() const
-    {
+    constexpr std::optional<TimeOfDay> getWateringWindowEndTime() const {
         return wateringWindowEndTime_;
     }
 
-    constexpr const char *toString() const
-    {
+    constexpr const char *toString() const {
         return value_ == Value::Immediately ? IMMEDIATELY : WITHIN_WATERING_WINDOW;
     }
 
 private:
-    constexpr WateringStartMode(
-        Value value,
-        std::optional<TimeOfDay> wateringWindowStartTime,
-        std::optional<TimeOfDay> wateringWindowEndTime)
-        : value_(value),
-          wateringWindowStartTime_(wateringWindowStartTime),
-          wateringWindowEndTime_(wateringWindowEndTime)
-    {
+    constexpr WateringStartMode(Value value, std::optional<TimeOfDay> wateringWindowStartTime,
+                                std::optional<TimeOfDay> wateringWindowEndTime)
+        : value_(value), wateringWindowStartTime_(wateringWindowStartTime),
+          wateringWindowEndTime_(wateringWindowEndTime) {
     }
 
     Value value_;

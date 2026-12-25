@@ -10,8 +10,7 @@
 #include "WaterCounterSetting.hpp"
 #include "WifiSettings.hpp"
 
-struct SettingsSnapshot
-{
+struct SettingsSnapshot {
     GlobalSettings globalSettings;
     WifiSettings wifiSettings;
     std::string deviceHostname;
@@ -24,13 +23,11 @@ struct SettingsSnapshot
     std::vector<WaterCounterSetting> leafWaterCounterSettings;
     std::vector<SoilSensorSetting> soilSensorSettings;
 
-    bool hasPressureSensorSetting() const
-    {
+    bool hasPressureSensorSetting() const {
         return pressureSensorSetting.has_value();
     }
 
-    bool hasMagistralWaterCounterSetting() const
-    {
+    bool hasMagistralWaterCounterSetting() const {
         return magistralWaterCounterSetting.has_value();
     }
 };

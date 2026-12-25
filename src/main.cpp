@@ -25,8 +25,7 @@ std::unique_ptr<AutomaticWatering> automaticWatering;
 std::unique_ptr<ApiServerBluetooth> apiServerBluetooth;
 std::unique_ptr<ApiServerWifi> apiServerWifi;
 
-void setup()
-{
+void setup() {
     Serial.begin(9600);
     modbusSensorPower.begin();
 
@@ -41,30 +40,24 @@ void setup()
     ApiServerBluetoothBuilder apiServerBluetoothBuilder(settingsSnapshot, settings);
     apiServerBluetooth = apiServerBluetoothBuilder.build();
 
-    wifiConnection = std::make_unique<WifiConnection>(
-        settingsSnapshot.wifiSettings,
-        settingsSnapshot.deviceHostname);
+    wifiConnection = std::make_unique<WifiConnection>(settingsSnapshot.wifiSettings,
+                                                      settingsSnapshot.deviceHostname);
     wifiConnection->begin();
 
-    otaUpdateService = std::make_unique<OtaUpdateService>(
-        settingsSnapshot.apiAccessToken,
-        settingsSnapshot.deviceHostname);
+    otaUpdateService = std::make_unique<OtaUpdateService>(settingsSnapshot.apiAccessToken,
+                                                          settingsSnapshot.deviceHostname);
     otaUpdateService->begin();
 
     systemClock.begin();
 
-    ApiServerWifiBuilder apiServerWifiBuilder(
-        modbusNode,
-        Serial2,
-        modbusSensorPower,
-        settingsSnapshot,
-        settings,
-        systemClock);
+    ApiServerWifiBuilder apiServerWifiBuilder(modbusNode, Serial2, modbusSensorPower,
+                                              settingsSnapshot, settings, systemClock);
     apiServerWifi = apiServerWifiBuilder.build();
 
     waterHub = std::make_unique<WaterHub>(waterHubBuilder.build(settingsSnapshot));
     hypervisor = std::make_unique<Hypervisor>(settingsSnapshot, *waterHub);
-    automaticWatering = std::make_unique<AutomaticWatering>(*waterHub, settingsSnapshot, systemClock);
+    automaticWatering =
+        std::make_unique<AutomaticWatering>(*waterHub, settingsSnapshot, systemClock);
 
     apiServerWifiBuilder.enableWaterHubRoutes(*apiServerWifi, *waterHub);
 
@@ -82,15 +75,13 @@ void setup()
     Serial.println(settingsSnapshot.apiAccessToken.c_str());
 }
 
-void loop()
-{
+void loop() {
     wifiConnection->loop();
     systemClock.loop();
     apiServerBluetooth->loop();
     otaUpdateService->loop();
 
-    if (waterHub != nullptr)
-    {
+    if (waterHub != nullptr) {
         waterHub->loop();
         automaticWatering->loop();
         hypervisor->loop();

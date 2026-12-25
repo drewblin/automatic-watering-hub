@@ -4,8 +4,7 @@
 #include "Setting/SettingsSnapshot.hpp"
 #include <string>
 
-class GetWifiIpAddressCommand
-{
+class GetWifiIpAddressCommand {
 public:
     explicit GetWifiIpAddressCommand(const SettingsSnapshot &settings);
     ApiCommandResult execute();

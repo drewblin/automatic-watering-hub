@@ -2,8 +2,7 @@
 
 #include <string>
 
-class OtaUpdateService
-{
+class OtaUpdateService {
 public:
     OtaUpdateService(const std::string &password, const std::string &hostname);
 

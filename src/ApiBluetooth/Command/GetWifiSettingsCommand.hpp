@@ -3,8 +3,7 @@
 #include "Api/ApiCommandResult.hpp"
 #include "Setting/SettingsSnapshot.hpp"
 
-class GetWifiSettingsCommand
-{
+class GetWifiSettingsCommand {
 public:
     explicit GetWifiSettingsCommand(const SettingsSnapshot &settings);
     ApiCommandResult execute();

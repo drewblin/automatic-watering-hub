@@ -4,8 +4,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 
-class ModbusSensorPower
-{
+class ModbusSensorPower {
 public:
     explicit ModbusSensorPower(uint8_t pin);
     ~ModbusSensorPower();

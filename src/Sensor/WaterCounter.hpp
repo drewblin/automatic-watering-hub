@@ -5,8 +5,7 @@
 #include <stdint.h>
 #include "Setting/WaterCounterSetting.hpp"
 
-class WaterCounter
-{
+class WaterCounter {
 public:
     WaterCounter(const WaterCounterSetting &setting, uint32_t readIntervalSeconds);
     void readLitersIfDue(uint32_t currentTimeMs);

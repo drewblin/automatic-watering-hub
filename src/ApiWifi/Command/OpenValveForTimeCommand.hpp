@@ -4,8 +4,7 @@
 #include "Hub/WaterHub.hpp"
 #include "Setting/SettingsSnapshot.hpp"
 
-class OpenValveForTimeCommand
-{
+class OpenValveForTimeCommand {
 public:
     OpenValveForTimeCommand(WaterHub &waterHub, const SettingsSnapshot &settings);
 

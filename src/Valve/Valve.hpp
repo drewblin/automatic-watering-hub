@@ -2,8 +2,7 @@
 
 #include <stdint.h>
 
-class Valve
-{
+class Valve {
 public:
     Valve(uint8_t pin);
     void open();

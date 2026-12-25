@@ -3,8 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace TlsCertificate
-{
+namespace TlsCertificate {
 inline constexpr uint8_t Certificate[] = R"pem(-----BEGIN CERTIFICATE-----
 MIIBozCCAUmgAwIBAgIUG2mksNdMlEpfkbylr562HTy8XlswCgYIKoZIzj0EAwIw
 JzElMCMGA1UEAwwcYXV0b21hdGljLXdhdGVyaW5nLWh1Yi5sb2NhbDAeFw0yNjA2
@@ -24,4 +23,4 @@ YYew+us02agElEdBhJ5tZAN+JpyhRANCAAQ5hR06M36Rq8aJxvwmeAqy537ThTtD
 D2dm+LHyZMSBUC/+L1pZfeKmPEwsjW7BH26JfdAIOpJq6upmZ7kUUXev
 -----END PRIVATE KEY-----
 )pem";
-}
+}  // namespace TlsCertificate

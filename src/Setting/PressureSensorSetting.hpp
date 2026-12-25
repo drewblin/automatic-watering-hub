@@ -3,8 +3,7 @@
 #include <stdint.h>
 #include <string>
 
-class PressureSensorSetting
-{
+class PressureSensorSetting {
 public:
     PressureSensorSetting(uint8_t slaveAddress, std::string name = "Pressure sensor");
     uint8_t getSlaveAddress() const;

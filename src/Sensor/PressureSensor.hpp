@@ -6,14 +6,10 @@
 #include "Modbus/ModbusSensorPower.hpp"
 #include "Setting/PressureSensorSetting.hpp"
 
-class PressureSensor
-{
+class PressureSensor {
 public:
-    PressureSensor(ModbusMaster &modbusNode,
-                  HardwareSerial &serialPort,
-                  ModbusSensorPower &power,
-                  const PressureSensorSetting &setting,
-                  uint32_t readIntervalSeconds);
+    PressureSensor(ModbusMaster &modbusNode, HardwareSerial &serialPort, ModbusSensorPower &power,
+                   const PressureSensorSetting &setting, uint32_t readIntervalSeconds);
     bool isReadDue(uint32_t currentTimeMs) const;
     void readPressureIfDue(uint32_t currentTimeMs);
     void readPressure();

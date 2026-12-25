@@ -7,8 +7,7 @@
 
 struct timeval;
 
-class Clock
-{
+class Clock {
 public:
     void begin();
     void loop();

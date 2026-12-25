@@ -4,12 +4,9 @@
 #include "ApiServerBluetooth.hpp"
 #include "Setting/Settings.hpp"
 
-class ApiServerBluetoothBuilder
-{
+class ApiServerBluetoothBuilder {
 public:
-    ApiServerBluetoothBuilder(
-        const SettingsSnapshot &settingsSnapshot,
-        Settings &settings);
+    ApiServerBluetoothBuilder(const SettingsSnapshot &settingsSnapshot, Settings &settings);
 
     std::unique_ptr<ApiServerBluetooth> build();
 

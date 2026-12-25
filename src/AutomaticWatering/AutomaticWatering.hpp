@@ -6,8 +6,7 @@
 #include "Hub/WaterHub.hpp"
 #include "Setting/SettingsSnapshot.hpp"
 
-class AutomaticWatering
-{
+class AutomaticWatering {
 public:
     AutomaticWatering(WaterHub &waterHub, const SettingsSnapshot &settings, const Clock &clock);
 

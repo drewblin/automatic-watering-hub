@@ -3,8 +3,7 @@
 #include "Api/ApiCommandResult.hpp"
 #include "Hub/WaterHub.hpp"
 
-class CloseAllValvesCommand
-{
+class CloseAllValvesCommand {
 public:
     explicit CloseAllValvesCommand(WaterHub &waterHub);
 

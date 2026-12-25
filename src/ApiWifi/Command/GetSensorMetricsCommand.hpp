@@ -4,8 +4,7 @@
 #include "Hub/WaterHub.hpp"
 #include "Setting/SettingsSnapshot.hpp"
 
-class GetSensorMetricsCommand
-{
+class GetSensorMetricsCommand {
 public:
     GetSensorMetricsCommand(WaterHub &waterHub, const SettingsSnapshot &settings);
 
@@ -15,11 +14,6 @@ private:
     WaterHub &waterHub_;
     const SettingsSnapshot settings_;
 
-    void addSensorMetric(
-        JsonArray &metrics,
-        uint8_t sensorId,
-        const char *sensorType,
-        const std::string &name,
-        float value,
-        uint32_t uptimeMs);
+    void addSensorMetric(JsonArray &metrics, uint8_t sensorId, const char *sensorType,
+                         const std::string &name, float value, uint32_t uptimeMs);
 };

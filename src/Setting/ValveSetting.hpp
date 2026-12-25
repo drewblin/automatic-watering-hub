@@ -3,8 +3,7 @@
 #include <stdint.h>
 #include <string>
 
-class ValveSetting
-{
+class ValveSetting {
 public:
     ValveSetting(uint8_t pin, std::string name, uint8_t soilSensorSlaveAddress);
     uint8_t getPin() const;

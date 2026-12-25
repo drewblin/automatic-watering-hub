@@ -10,8 +10,7 @@
 #include "Setting/GlobalSettings.hpp"
 #include "Valve/Valve.hpp"
 
-class WaterHub
-{
+class WaterHub {
 public:
     WaterHub(const GlobalSettings &globalSettings, ModbusSensorPower &modbusSensorPower);
 

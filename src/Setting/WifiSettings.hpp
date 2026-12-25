@@ -2,8 +2,7 @@
 
 #include <string>
 
-struct WifiSettings
-{
+struct WifiSettings {
     std::string ssid;
     std::string password;
 };

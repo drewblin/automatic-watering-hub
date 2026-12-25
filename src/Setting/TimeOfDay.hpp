@@ -2,8 +2,7 @@
 
 #include <stdint.h>
 
-struct TimeOfDay
-{
+struct TimeOfDay {
     uint8_t hour;
     uint8_t minute;
 };

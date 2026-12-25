@@ -3,8 +3,7 @@
 #include "Setting/WifiSettings.hpp"
 #include <string>
 
-class WifiConnection
-{
+class WifiConnection {
 public:
     WifiConnection(WifiSettings settings, std::string hostname);
     bool begin();

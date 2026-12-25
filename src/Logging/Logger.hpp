@@ -8,8 +8,7 @@
 #include "NimBLECharacteristic.h"
 #include "esp_log.h"
 
-class Logger
-{
+class Logger {
 public:
     static void begin(const std::string &url, const std::string &authorizationToken);
     static void setBleCharacteristic(NimBLECharacteristic *characteristic);
@@ -22,7 +21,8 @@ public:
 
     static uint32_t droppedRemoteLogCount();
     static uint32_t droppedSensorReadingCount();
-    static void sendSensorReading(uint8_t sensorId, const char *sensorType, const char *name, float value);
+    static void sendSensorReading(uint8_t sensorId, const char *sensorType, const char *name,
+                                  float value);
 
 private:
     static constexpr std::size_t TagCapacity = 32;
@@ -36,22 +36,19 @@ private:
     static constexpr const char *LogPath = "/logs";
     static constexpr const char *MetricsPath = "/metrics";
 
-    enum class DeliveryType : uint8_t
-    {
+    enum class DeliveryType : uint8_t {
         Log,
         SensorReading,
     };
 
-    struct Record
-    {
+    struct Record {
         esp_log_level_t level;
         uint32_t uptimeMs;
         char tag[TagCapacity];
         char message[MessageCapacity];
     };
 
-    struct SensorReading
-    {
+    struct SensorReading {
         uint8_t sensorId;
         uint32_t uptimeMs;
         char sensorType[SensorTypeCapacity];
@@ -59,18 +56,19 @@ private:
         float value;
     };
 
-    struct DeliveryItem
-    {
+    struct DeliveryItem {
         DeliveryType type;
         Record record;
         SensorReading sensorReading;
     };
 
-    static void write(esp_log_level_t level, const char *tag, const char *format, va_list arguments);
+    static void write(esp_log_level_t level, const char *tag, const char *format,
+                      va_list arguments);
     static void worker(void *);
     static void deliver(const DeliveryItem &item);
     static void sendBleNotification(const char *payload);
-    static bool sendBleNotificationChunks(NimBLECharacteristic &characteristic, uint16_t connHandle, const char *payload, std::size_t chunkCapacity);
+    static bool sendBleNotificationChunks(NimBLECharacteristic &characteristic, uint16_t connHandle,
+                                          const char *payload, std::size_t chunkCapacity);
     static void sendHttpsNotification(char *payload, const char *path);
     static void formatPayload(const Record &record, char *payload, std::size_t capacity);
     static void formatPayload(const SensorReading &reading, char *payload, std::size_t capacity);

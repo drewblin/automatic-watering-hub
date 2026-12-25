@@ -7,8 +7,7 @@
 #include "Command/GetWifiSettingsCommand.hpp"
 #include "Command/SaveWifiSettingsCommand.hpp"
 
-class ApiServerBluetooth : public NimBLECharacteristicCallbacks, public NimBLEServerCallbacks
-{
+class ApiServerBluetooth : public NimBLECharacteristicCallbacks, public NimBLEServerCallbacks {
 public:
     static constexpr char DeviceName[] = "Automatic Watering Hub";
     static constexpr char ServiceUuid[] = "4d42b2d0-35ba-4b70-b8a2-d1cf01e904c1";
@@ -20,24 +19,21 @@ public:
     static constexpr uint32_t AccessPasskey = 482917;
     static constexpr uint32_t FastAdvertisingDurationMs = 5 * 60 * 1000;
 
-    ApiServerBluetooth(
-        GetWifiSettingsCommand getWifiSettingsCommand,
-        SaveWifiSettingsCommand saveWifiSettingsCommand,
-        GetWifiIpAddressCommand getWifiIpAddressCommand,
-        GetApiAccessTokenCommand getApiAccessTokenCommand);
+    ApiServerBluetooth(GetWifiSettingsCommand getWifiSettingsCommand,
+                       SaveWifiSettingsCommand saveWifiSettingsCommand,
+                       GetWifiIpAddressCommand getWifiIpAddressCommand,
+                       GetApiAccessTokenCommand getApiAccessTokenCommand);
 
     void begin();
     void loop();
 
 private:
     template <typename Command>
-    ApiCommandResult execute(Command &command, NimBLECharacteristic &characteristic)
-    {
+    ApiCommandResult execute(Command &command, NimBLECharacteristic &characteristic) {
         JsonDocument request;
         const NimBLEAttValue &value = characteristic.getValue();
         DeserializationError parseError = deserializeJson(request, value.data(), value.size());
-        if (parseError)
-        {
+        if (parseError) {
             ApiCommandResult result(400, false);
             result.error = String("Invalid JSON: ") + parseError.c_str();
             return result;
